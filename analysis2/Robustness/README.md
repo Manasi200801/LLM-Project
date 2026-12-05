@@ -20,7 +20,7 @@ Compares answer-order sensitivity across eight survey questions and six countrie
 
 ### 03 – USA Q10d Lineplots
 
-**File:** `usa_q10d_lines.py`
+**File:** `03_usa_q10d_lineplots.py`
 
 Displays five line plots for survey question Q10d in the USA, one for each LLM. Each plot compares three response distributions:
 
