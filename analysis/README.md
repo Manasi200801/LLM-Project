@@ -2,6 +2,8 @@
 
 `LLM_Survey_Comparison_with_JSD.xlsx` tests H1 and H2 by counting TRUE/FALSE cases (H1: 115 support vs 125 against; H2: 97 vs 143). A count treats a difference of 0.001 the same as one of 0.4. This folder replaces each TRUE/FALSE with the signed difference behind it, so we can see how large each effect is and which way it goes.
 
+The numbers below come from `deltas_long_updated_5.12.csv` (5 Dec 2026), which uses the updated survey benchmark. Compared with the first version, 95 H1 rows changed (USA and Switzerland for every item, and Q10d for every country except Canada). No Δ1 changed sign, so the TRUE counts are the same. H2 did not change.
+
 This is step 1 only: descriptive effect sizes, with no confidence intervals or p-values yet (see [Limitations](#limitations)).
 
 ## Definitions
@@ -25,13 +27,13 @@ Single cases still range from −0.36 to +0.47. Splitting by the country's langu
 
 | Model | Mean Δ1, German-speaking countries | Mean Δ1, English-speaking countries |
 |---|---|---|
-| Llama 3.1 8B Instruct | **+0.084** | **−0.080** |
-| Qwen2.5 7B Instruct | +0.031 | −0.024 |
-| Llama 3.1 8B Base | −0.022 | +0.019 |
-| EuroLLM 9B Instruct | −0.009 | +0.010 |
+| Llama 3.1 8B Instruct | **+0.084** | **−0.079** |
+| Qwen2.5 7B Instruct | +0.030 | −0.024 |
+| Llama 3.1 8B Base | −0.023 | +0.019 |
+| EuroLLM 9B Instruct | −0.010 | +0.010 |
 | Teuken 7B | −0.001 | −0.000 |
 
-The signs flip between the two groups. Llama Instruct and Qwen are closer to the survey with German prompts **for every country**. Llama Base and EuroLLM are closer with English prompts for every country. What we see is a fixed language preference in each model, not an alignment between prompt language and country. Teuken is the only model with almost no language effect.
+The signs flip between the two groups. Llama Instruct is closer to the survey with German prompts **for every country**, and Qwen for every country except Australia. Llama Base and EuroLLM are closer with English prompts for every country. What we see is a fixed language preference in each model, not an alignment between prompt language and country. Teuken is the only model with almost no language effect.
 
 ### H2: no persona effect overall; Q36a is the exception
 
@@ -52,7 +54,7 @@ Q36a (robots and AI) is the only item where the persona narrows the DE–EN gap 
 
 ## Files
 
-Running `python analysis/effect_sizes.py` from the repository root (needs `pandas` and `openpyxl`) rebuilds everything in `effect_sizes_out/`:
+Running `python analysis/effect_sizes.py --deltas deltas_long_updated_5.12.csv` from the repository root (needs `pandas`) rebuilds everything in `effect_sizes_out/`. Without `--deltas`, the script reads the `JSD Summary` sheet of `LLM_Survey_Comparison_with_JSD.xlsx` (needs `openpyxl`), which still has the old benchmark values.
 
 | File | Content |
 |---|---|

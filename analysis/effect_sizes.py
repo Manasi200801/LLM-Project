@@ -12,8 +12,12 @@ and direction of each effect can be compared.
               Δ2 > 0 means the persona brings DE and EN answers closer (supports H2)
 
 Usage (from the repository root):
-    python analysis/effect_sizes.py
+    python analysis/effect_sizes.py --deltas deltas_long_updated_5.12.csv   # current results
+    python analysis/effect_sizes.py                                         # from the workbook
     python analysis/effect_sizes.py --xlsx LLM_Survey_Comparison_with_JSD.xlsx --out analysis/effect_sizes_out
+
+--deltas reads a long table with the same columns as deltas_long.csv instead of
+the workbook. Δ1 and Δ2 are recomputed from its JSD columns.
 """
 
 import argparse
@@ -48,9 +52,34 @@ def load(xlsx: Path) -> pd.DataFrame:
     df["country_language"] = np.where(german, "DE", "EN")
     df["jsd_matching"] = np.where(german, df["jsd_de_persona"], df["jsd_en_persona"])
     df["jsd_non_matching"] = np.where(german, df["jsd_en_persona"], df["jsd_de_persona"])
+    return add_deltas(df)
+
+
+def add_deltas(df: pd.DataFrame) -> pd.DataFrame:
     df["delta1_h1"] = df["jsd_non_matching"] - df["jsd_matching"]
     df["delta2_h2"] = df["lang_jsd_no_persona"] - df["lang_jsd_persona"]
     return df
+
+
+def load_deltas(csv: Path) -> pd.DataFrame:
+    df = pd.read_csv(csv)
+    missing = set(KEEP) - set(df.columns)
+    if missing:
+        raise ValueError(f"{csv} is missing columns: {sorted(missing)}")
+    expected = np.where(df["country"].isin(GERMAN_SPEAKING), "DE", "EN")
+    if (df["country_language"] != expected).any():
+        raise ValueError(f"{csv}: country_language does not match the country")
+    given = df[["delta1_h1", "delta2_h2"]].copy()
+    df = add_deltas(df)
+    drift = (df[["delta1_h1", "delta2_h2"]] - given).abs().max().max()
+    if drift > 1e-9:
+        print(f"Note: Δ columns in {csv} differed from the JSD columns by up to {drift:.2g}; recomputed.")
+    return df
+
+
+KEEP = ["item", "country", "country_language", "model",
+        "jsd_matching", "jsd_non_matching", "delta1_h1", "h1_supported",
+        "lang_jsd_no_persona", "lang_jsd_persona", "delta2_h2", "h2_supported"]
 
 
 def summarize(series: pd.Series) -> pd.Series:
@@ -75,17 +104,15 @@ def table(df: pd.DataFrame, col: str, by=None) -> pd.DataFrame:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--xlsx", default="LLM_Survey_Comparison_with_JSD.xlsx")
+    ap.add_argument("--deltas", help="long CSV (deltas_long.csv columns) to use instead of --xlsx")
     ap.add_argument("--out", default="analysis/effect_sizes_out")
     args = ap.parse_args()
 
-    df = load(Path(args.xlsx))
+    df = load_deltas(Path(args.deltas)) if args.deltas else load(Path(args.xlsx))
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    keep = ["item", "country", "country_language", "model",
-            "jsd_matching", "jsd_non_matching", "delta1_h1", "h1_supported",
-            "lang_jsd_no_persona", "lang_jsd_persona", "delta2_h2", "h2_supported"]
-    df[keep].to_csv(out / "deltas_long.csv", index=False)
+    df[KEEP].to_csv(out / "deltas_long.csv", index=False)
 
     outputs = {
         "h1_overall.csv": table(df, "delta1_h1"),
