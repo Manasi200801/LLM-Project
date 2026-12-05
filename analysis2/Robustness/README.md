@@ -32,7 +32,7 @@ This visualization highlights how reversing answer options affects individual re
 
 ## Data
 
-All scripts use `prompt_robustness.csv`, containing the original, modified, and human response probabilities.
+All scripts use `prompt_robustness_with_jsd.csv`, containing the original, modified, and human response probabilities.
 
 ## Requirements
 
