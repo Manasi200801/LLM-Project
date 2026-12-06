@@ -5,17 +5,18 @@ import matplotlib.pyplot as plt
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 
-DATA_PATH = BASE_DIR / "effect_sizes_out" / "h1_by_model_x_country_language.csv"
+DATA_PATH = BASE_DIR / "effect_sizes_out" / "deltas_long_updated_5.12.csv"
 
 OUTPUT_DIR = BASE_DIR / "visualizations" / "figures"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 df = pd.read_csv(DATA_PATH)
 
-pivot = df.pivot(
+pivot = df.pivot_table(
     index="model",
     columns="country_language",
-    values="mean"
+    values="delta1_h1",
+    aggfunc="mean"
 )
 
 pivot = pivot[["DE", "EN"]]
@@ -32,11 +33,13 @@ ax.axvline(0, color="black", linewidth=1)
 ax.set_title("H1: Language-Matching Effect by Model")
 ax.set_xlabel("Mean JSD Difference (Delta 1)")
 ax.set_ylabel("LLM Model")
+
 ax.legend(
     handles=ax.containers[:2],
     labels=["German-speaking", "English-speaking"],
     title="Country language"
 )
+
 ax.grid(axis="x", alpha=0.2)
 
 plt.tight_layout()

@@ -52,3 +52,16 @@ All figures are saved in the `figures/` directory at 300 DPI.
 The results are descriptive and preliminary. Positive and negative effect sizes indicate the direction of the observed effects, not statistical significance. Individual comparisons are not necessarily independent.
 
 The figures should be regenerated after the remaining experimental runs are incorporated.
+
+
+### Updated H1 Results
+
+- Total comparisons: 240
+- Positive effects: 115
+- Non-positive effects: 125
+- Mean effect size: 0.000623
+- Median effect size: -0.001594
+
+The overall interpretation remains unchanged. Language matching does not consistently improve alignment with human survey distributions.
+
+The original dataset has been retained for reproducibility.

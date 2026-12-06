@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 
-DATA_PATH = BASE_DIR / "effect_sizes_out" / "deltas_long.csv"
+DATA_PATH = BASE_DIR / "effect_sizes_out" / "deltas_long_updated_5.12.csv"
 
 OUTPUT_DIR = BASE_DIR / "visualizations" / "figures"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
