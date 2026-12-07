@@ -13,7 +13,17 @@ We conduct a **one-sided paired t-test on question-level mean differences**, usi
    **Negative values** indicate improved human alignment with a country-specific persona.
 
 2. Average the 30 country–model differences within each survey question, obtaining **8 question-level means**.
-3. Test $H_0: \mu_{\Delta} \geq 0$ against $H_1: \mu_{\Delta} < 0$ using $t = \bar{\Delta}/(s_{\Delta}/\sqrt{8})$, with **7 degrees of freedom**.
+
+3. Test the hypotheses:
+
+   $$H_0: \mu_{\Delta H} \geq 0 \qquad \text{vs.} \qquad H_1: \mu_{\Delta H} < 0$$
+
+   Using the test statistic:
+
+   $$t = \frac{\overline{\Delta}}{s_{\Delta}/\sqrt{8}}$$
+
+   with **7 degrees of freedom**.
+
 4. Calculate the one-sided p-value from the t-distribution; reject $H_0$ if $p < 0.05$.
 
 ## Python Implementation
