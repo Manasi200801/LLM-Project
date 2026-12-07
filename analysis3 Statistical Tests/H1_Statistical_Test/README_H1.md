@@ -32,7 +32,7 @@ The full calculation is implemented in [`statistical_test_H1.py`](statistical_te
 
 | Statistic | Value |
 |---|---:|
-| Mean $\Delta$JSD | +0.000623 |
+| Mean ΔJSD | +0.000623 |
 | t-statistic | +0.299 |
 | Degrees of freedom | 7 |
 | One-sided p-value | 0.387 |
