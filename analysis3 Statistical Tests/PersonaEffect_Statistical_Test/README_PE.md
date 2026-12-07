@@ -16,7 +16,9 @@ We conduct a **one-sided paired t-test on question-level mean differences**, usi
 
 3. Test the hypotheses:
 
-   $$H_0: \mu_{\Delta JSD}_PE \geq 0 \qquad \text{vs.} \qquad H_1: \mu_{\Delta H} < 0$$
+  $$H_0: \mu_{\Delta JSD_{PE}} \geq 0
+\qquad \text{vs.} \qquad
+H_1: \mu_{\Delta JSD_{PE}} < 0$$
 
    Using the test statistic:
 
