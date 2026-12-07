@@ -13,7 +13,9 @@ We conduct a **one-sided paired t-test** on question-level mean differences, usi
    Positive values support H2.
 
 2. Average the 30 country–LLM differences per question, giving **8 question-level means**.
-3. Test $$H_0: \mu_{\Delta H2} \leq 0 \qquad \text{vs.} \qquad H_1: \mu_{\Delta H2} > 0$$
+3. Test the hypotheses:
+
+$$H_0: \mu_{\Delta H2} \leq 0 \qquad \text{vs.} \qquad H_1: \mu_{\Delta H2} > 0$$
 
 Using the test statistic:  
    $$t = \frac{\overline{\Delta}}{s_{\Delta}/\sqrt{8}}$$
