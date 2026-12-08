@@ -8,7 +8,7 @@ We conduct a **one-sided paired t-test** on question-level mean differences, usi
 
 1. Calculate the JSD difference for each matched comparison:
 
-   $$\Delta_{H2} = JSD_{\text{No Persona}} - JSD_{\text{Persona}}$$
+   $$\Delta_{H2} = JSD_{\text{No Persona EN prompt, No Persona DE prompt}} - JSD_{\text{Persona EN prompt, Persona DE prompt}}$$
 
    Positive values support H2.
 
