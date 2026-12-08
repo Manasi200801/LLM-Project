@@ -8,7 +8,7 @@ We conduct a one-sided paired t-test on question-level mean differences, using t
 
 1. Calculate the paired JSD difference for each comparison:
 
-   $$\Delta_{H1} = JSD_{\mathrm{national benchmark, nonmatching language}} - JSD_{\mathrm{national benchmark, matching language}}$$
+   $$\Delta_{H1} = JSD_{\mathrm{National Benchmark, nonmatching language}} - JSD_{\mathrm{national benchmark, matching language}}$$
 
    Positive values support H1.
 
