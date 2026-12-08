@@ -8,7 +8,7 @@ We conduct a **one-sided paired t-test on question-level mean differences**, usi
 
 1. Use the existing `delta_jsd` column, defined as:
 
-   $$\Delta JSD_{\mathrm{PE}} = JSD_{\mathrm{Persona}} - JSD_{\mathrm{No\ Persona}}$$
+   $$\Delta JSD_{\mathrm{PE}} = JSD_{\mathrm{National Benchmark, Persona}} - JSD_{\mathrm{National Benchmark, No\ Persona}}$$
 
    **Negative values** indicate improved human alignment with a country-specific persona.
 
